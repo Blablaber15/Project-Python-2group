@@ -1,0 +1,24 @@
+name: checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  foundation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q
+      - run: |
+          export POSTGRES_PASSWORD=$(openssl rand -hex 32)
+          docker compose config --quiet
+          docker compose up --build --wait --wait-timeout 180
+          curl --retry 5 --retry-connrefused -fsS http://localhost:8080/api/ready
+          docker compose exec -T api alembic upgrade head
+          docker compose exec -T worker celery -A backend.worker:app inspect ping
+          docker compose down -v
+      - run: npm --prefix frontend audit --audit-level=high
+      - run: pipx run pip-audit -r requirements.txt

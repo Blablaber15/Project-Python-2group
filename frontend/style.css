@@ -1,0 +1,19 @@
+@import "tailwindcss";
+.shell {
+  --bg:#101114; --fg:#fafafa; --panel:#1d1f23; --accent:#ff8839; --muted:#abb0ba;
+  --bottom:max(env(safe-area-inset-bottom),var(--tg-safe-area-inset-bottom,0px)) + var(--tg-content-safe-area-inset-bottom,0px);
+  background:var(--bg); color:var(--fg); min-height:100dvh;
+  padding:calc(18px + var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px)) 5vw calc(110px + var(--bottom));
+}
+.light {--bg:#f2f3f5; --fg:#15161a; --panel:white; --accent:#b54200; --muted:#555b65}
+span, a svg, [aria-current] {color:var(--accent)}
+button {cursor:pointer; min-height:44px; min-width:44px; display:grid; place-items:center}
+button:active, a:active {opacity:.7}
+section {margin-top:8vh; animation:appear .18s ease-out}
+@keyframes appear {from {opacity:0; transform:translateY(5px)}}
+small {color:var(--muted); font:11px monospace; letter-spacing:.1em}
+h1 {font-size:clamp(30px,8vw,44px); font-weight:750; letter-spacing:-.04em; margin:4px 0 24px}
+p {color:var(--muted); margin-bottom:24px}
+.row {display:flex; align-items:center; justify-content:space-between; background:var(--panel); border-radius:14px; padding:14px 18px; margin-top:10px; font-weight:600}
+nav {position:fixed; bottom:0; left:50%; transform:translateX(-50%); width:min(100%,620px); display:flex; justify-content:space-evenly; background:var(--panel); color:var(--muted); padding:12px 0 calc(12px + var(--bottom)); border-radius:20px 20px 0 0}
+nav button {font-size:clamp(9px,2.6vw,12px); gap:5px}
