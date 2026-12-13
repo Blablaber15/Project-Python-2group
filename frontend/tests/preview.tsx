@@ -54,6 +54,7 @@ const colors = [
   "#edec8c",
 ];
 const plans = ["Free", "Pro", "Trader"];
+const configLimits = [1, 3, 25];
 const money = (v: number) =>
   v.toLocaleString("ru", { maximumFractionDigits: 2 }) + " ₽";
 const pct = (v: number) => (v > 0 ? "+" : "") + v.toFixed(1) + "%";
@@ -115,10 +116,11 @@ const presets = ["Nova", "Iris", "Flux", "Vega", "Lime"].map((name, i) => ({
   color: i,
 }));
 type Config = (typeof presets)[number];
-function Editor() {
+function Editor({ plan }: { plan: number }) {
   const [c, set] = useState(presets[0]),
     [history, save] = useState<Config[]>([]),
     [compare, pick] = useState([0, 1]);
+  const configLimit = configLimits[plan] ?? configLimits[0];
   const cross = [
     "cl_crosshairstyle 4",
     "cl_crosshairsize " + c.size,
@@ -239,7 +241,13 @@ function Editor() {
           />
         </label>
         <div className="wrap">
-          <button className="on" onClick={() => save([c, ...history])}>
+          <button
+            className="on"
+            disabled={history.length >= configLimit}
+            onClick={() => {
+              if (history.length < configLimit) save([c, ...history]);
+            }}
+          >
             Сохранить
           </button>
           <button onClick={() => download("hub.cfg", cfg)}>Скачать CFG</button>
@@ -247,9 +255,17 @@ function Editor() {
             Прицел ↓
           </button>
         </div>
+        <small aria-live="polite">
+          Сохранено {history.length} · лимит тарифа {plans[plan]}: {configLimit}
+        </small>
+        {history.length >= configLimit && (
+          <small role="status">
+            Лимит тарифа достигнут. Уже сохранённые конфиги остаются доступны.
+          </small>
+        )}
         {history.map((x, i) => (
           <button key={i} onClick={() => set(x)}>
-            Версия {history.length - i} · {x.name} ↺
+            Конфиг {history.length - i} · {x.name} ↺
           </button>
         ))}
       </article>
@@ -455,7 +471,7 @@ function Demo() {
         </>
       )}
       <div hidden={page !== 2}>
-        <Editor />
+        <Editor plan={plan} />
       </div>
       {page === 1 && (
         <article className="hero">

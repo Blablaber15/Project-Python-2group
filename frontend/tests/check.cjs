@@ -16,6 +16,11 @@ const path = require("node:path");
     const click = async (name) =>
       p.getByRole("button", { name, exact: true }).first().click();
     const home = () => click("Обзор");
+    const openPage = async (name) => {
+      await home();
+      await p.locator(".tiles button").filter({ hasText: name }).first().click();
+      await p.getByRole("heading", { name, exact: true }).waitFor();
+    };
     for (const title of [
       "Рынок",
       "Настройки",
@@ -40,7 +45,56 @@ const path = require("node:path");
       );
       if (title === "Настройки") {
         await click("Сохранить");
-        await click("Версия 1 · Nova ↺");
+        await click("Конфиг 1 · Nova ↺");
+        const saveButton = p.getByRole("button", {
+          name: "Сохранить",
+          exact: true,
+        });
+        assert.equal(await saveButton.isDisabled(), true);
+        assert.equal(
+          await p.getByText("Сохранено 1 · лимит тарифа Free: 1", {
+            exact: true,
+          }).count(),
+          1,
+        );
+
+        await openPage("Подписки");
+        await p.locator(".wide").nth(1).click();
+        await openPage("Настройки");
+        assert.equal(await saveButton.isDisabled(), false);
+        await click("Сохранить");
+        await click("Сохранить");
+        assert.equal(await saveButton.isDisabled(), true);
+        assert.equal(
+          await p.getByText("Сохранено 3 · лимит тарифа Pro: 3", {
+            exact: true,
+          }).count(),
+          1,
+        );
+
+        await openPage("Подписки");
+        await p.locator(".wide").nth(2).click();
+        await openPage("Настройки");
+        for (let i = 3; i < 25; i++) await click("Сохранить");
+        assert.equal(await saveButton.isDisabled(), true);
+        assert.equal(
+          await p.getByText("Сохранено 25 · лимит тарифа Trader: 25", {
+            exact: true,
+          }).count(),
+          1,
+        );
+
+        await openPage("Подписки");
+        await p.locator(".wide").nth(0).click();
+        await openPage("Настройки");
+        assert.equal(await saveButton.isDisabled(), true);
+        assert.equal(
+          await p.getByText("Сохранено 25 · лимит тарифа Free: 1", {
+            exact: true,
+          }).count(),
+          1,
+        );
+        await click("Конфиг 25 · Nova ↺");
       }
       if (title === "Инвентарь" || title === "Настройки") {
         const [d] = await Promise.all([
