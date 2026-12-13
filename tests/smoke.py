@@ -5,14 +5,18 @@ import time
 from urllib.error import HTTPError, URLError
 from urllib.request import urlopen
 
-api = subprocess.Popen([sys.executable, "-m", "uvicorn", "main:app"])
+import os
+
+api_port = int(os.getenv("HUB_TEST_API_PORT", "8000"))
+web_port = int(os.getenv("HUB_TEST_WEB_PORT", "5173"))
+api = subprocess.Popen([sys.executable, "-m", "uvicorn", "main:app", "--port", str(api_port)])
 processes = [api]
 try:
     processes.append(subprocess.Popen(
-        ["node", "node_modules/vite/bin/vite.js", "--strictPort"], cwd="frontend"))
+        ["node", "node_modules/vite/bin/vite.js", "--strictPort", "--port", str(web_port)], cwd="frontend"))
     for attempt in range(30):
         try:
-            with urlopen("http://127.0.0.1:8000/api/health", timeout=2):
+            with urlopen(f"http://127.0.0.1:{api_port}/api/health", timeout=2):
                 break
         except URLError:
             if attempt == 29:
@@ -22,7 +26,7 @@ try:
         for attempt in range(30):
             assert all(p.poll() is None for p in processes)
             try:
-                result = urlopen("http://127.0.0.1:5173" + path, timeout=20)
+                result = urlopen(f"http://127.0.0.1:{web_port}" + path, timeout=20)
             except HTTPError as exc:
                 result = exc
             except URLError:

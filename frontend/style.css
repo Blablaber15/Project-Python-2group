@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@source not "./tests";
 .shell {
   --bg:#101114; --fg:#fafafa; --panel:#1d1f23; --accent:#ff8839; --muted:#abb0ba;
   --bottom:max(env(safe-area-inset-bottom),var(--tg-safe-area-inset-bottom,0px)) + var(--tg-content-safe-area-inset-bottom,0px);

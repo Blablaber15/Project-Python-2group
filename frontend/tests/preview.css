@@ -1,0 +1,189 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  background: #0b1019;
+  color: #ecf3ff;
+  font:
+    15px/1.45 system-ui,
+    sans-serif;
+  color-scheme: dark;
+}
+main {
+  max-width: 600px;
+  margin: auto;
+  padding: calc(16px + env(safe-area-inset-top)) 14px
+    calc(106px + env(safe-area-inset-bottom));
+}
+header,
+.row,
+.wrap,
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+header strong {
+  font-size: 23px;
+  font-style: italic;
+  letter-spacing: -1px;
+  cursor: pointer;
+}
+em,
+b,
+a,
+button svg,
+button[aria-current] {
+  color: #56ebba;
+}
+aside {
+  color: #f3c879;
+  font-size: 12px;
+  margin: 14px 0;
+  letter-spacing: 0.35px;
+}
+article,
+.tiles button {
+  background: #151e2c;
+  border: 1px solid #263346;
+  padding: 15px;
+  border-radius: 19px;
+  margin: 12px 0;
+}
+.hero {
+  background:
+    radial-gradient(circle at top right, #15443f, transparent 65%), #141e2b;
+}
+h1 {
+  font-size: 36px;
+  letter-spacing: -1.2px;
+  margin: 4px 0;
+}
+h2 {
+  font-size: 20px;
+  margin: 16px 0 10px;
+}
+small,
+p,
+label {
+  display: block;
+  color: #a9b9cd;
+}
+small {
+  font-size: 12px;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+  font-size: 14px;
+  background: #222e41;
+  padding: 10px;
+  border: 0;
+  border-radius: 11px;
+  max-width: 100%;
+  min-width: 0;
+}
+button {
+  cursor: pointer;
+  font-weight: 600;
+}
+button:disabled {
+  opacity: 0.55;
+}
+button:hover {
+  filter: brightness(1.17);
+}
+button.on {
+  background: #56ebba;
+  color: #082824;
+}
+.wrap {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  margin: 10px 0;
+}
+.row {
+  padding: 10px 0;
+  border-bottom: 1px solid #374458;
+  font-size: 14px;
+}
+.wide,
+.row button:first-child {
+  text-align: left;
+}
+.wide {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 6px;
+}
+.wide span {
+  white-space: nowrap;
+}
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+.tiles button {
+  margin: 0;
+  display: grid;
+  text-align: left;
+  gap: 6px;
+  font-size: 16px;
+}
+.tiles small {
+  font-weight: 400;
+}
+input[type="number"] {
+  width: 76px;
+}
+input[type="range"],
+input:not([type]) {
+  width: 100%;
+  accent-color: #56ebba;
+}
+label {
+  margin-top: 12px;
+}
+pre {
+  overflow: auto;
+  color: #a6cde9;
+}
+svg[viewBox^="0 0 3"] {
+  width: 100%;
+  display: block;
+  margin: 16px 0;
+}
+.grid {
+  background:
+    repeating-linear-gradient(90deg, #ffffff0d 0 1px, transparent 1px 20px),
+    repeating-linear-gradient(#ffffff0d 0 1px, transparent 1px 20px), #0b1320;
+  border-radius: 12px;
+}
+nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(100%, 600px);
+  background: #111926fa;
+  border-top: 1px solid #324055;
+  padding: 12px 4px calc(12px + env(safe-area-inset-bottom));
+  gap: 0;
+}
+nav button {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  font-size: clamp(10px, 2.8vw, 12px);
+  color: #a8b6cc;
+  background: none;
+  padding: 5px;
+  flex: 1;
+}
+nav button svg {
+  color: inherit;
+}
