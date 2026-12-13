@@ -187,3 +187,22 @@ nav button {
 nav button svg {
   color: inherit;
 }
+.steam .wide span {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.steam .wide[aria-pressed="true"] {
+  outline: 1px solid #56ebba;
+  background: #153932;
+}
+.steam b {
+  white-space: nowrap;
+}
+.steam select {
+  width: 100%;
+}
+.steam summary {
+  cursor: pointer;
+  color: #56ebba;
+  padding: 12px 0;
+}

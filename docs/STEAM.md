@@ -1,5 +1,9 @@
 # Steam · проверка 12.12.2026
 
+## Демо от 13 декабря 2026
+
+Вручную сверены первые цены обычных версий в строках износа Field-Tested, Well-Worn и Battle-Scarred на витринах [AK-47](https://steamcommunity.com/market/listings/730/G180720A1063004), [AWP](https://steamcommunity.com/market/listings/730/G18092097023004) и [ножа-бабочки](https://steamcommunity.com/market/listings/730/G18830420D6083003). Цены предложений в EUR и AUD сохранены в младших единицах в тестовом SteamWatch.tsx. Валюта зависит от витрины. История графика складывается из снимка и отдельных ручных записей. Сделки, автоматический сбор и пересчёт валют отсутствуют.
+
 [Витрина CS2](https://steamcommunity.com/market/search?appid=730) доступна через веб-поиск. Видны стартовые цены предложений и количество выставленных единиц. По этим полям нельзя определить цену сделки, объём продаж или ликвидность.
 
 [IEconMarketService](https://partner.steamgames.com/doc/webapi/IEconMarketService) требует издательского ключа для проверенных методов. Обычный ключ пользователя не подтверждает право доступа. [Условия Web API](https://steamcommunity.com/dev/apiterms) указывают 100 000 вызовов в сутки для Web API. Переносить эту квоту на страницы Market нельзя. [Соглашение Steam, раздел 4](https://store.steampowered.com/subscriber_agreement/) ограничивает автоматизацию.

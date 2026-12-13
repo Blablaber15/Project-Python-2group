@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import catalog from "./dist/catalog.json";
 import "./preview.css";
+import SteamWatch, { ranges } from "./SteamWatch";
 
 const titles = [
   "Обзор",
@@ -367,13 +368,13 @@ function Demo() {
   };
   const periodButtons = (
     <div className="wrap">
-      {[7, 30, 90].map((n) => (
+      {[7, 30, 365, 730].map((n, i) => (
         <button
           key={n}
           onClick={() => period(n)}
           className={days === n ? "on" : ""}
         >
-          {n} дн.
+          {ranges[i]}
         </button>
       ))}
     </div>
@@ -421,7 +422,10 @@ function Demo() {
           День {day + 1} →
         </button>
       </header>
-      <aside>ДЕМО · Учебные данные · Без списаний</aside>
+      <aside>
+        ДЕМО · {page === 1 ? "Снимки Steam и симулятор" : "Учебные данные"} ·
+        Без списаний
+      </aside>
       <h2>{titles[page]}</h2>
       {page === 0 && (
         <>
@@ -434,7 +438,7 @@ function Demo() {
                 <small>
                   {
                     [
-                      "Графики и цены",
+                      "Цены Steam · " + plans[plan],
                       "Прицел и CFG",
                       "Прибыль и CSV",
                       "Тепловая карта",
@@ -449,16 +453,24 @@ function Demo() {
             ))}
           </div>
           <p>
-            Нажмите «День →», чтобы изменить цены и проверить сигналы.
-            Перезагрузка сбрасывает демо.
+            Нажмите «День →», чтобы изменить цены и проверить сигналы. Снимки
+            Steam от этого не меняются. Ручные записи цен сохраняются в
+            браузере.
           </p>
         </>
       )}
       <div hidden={page !== 2}>
         <Editor />
       </div>
+      <div hidden={page !== 1}>
+        <SteamWatch plan={plan} label={plans[plan]} />
+      </div>
       {page === 1 && (
         <article className="hero">
+          <h2>Симулятор · учебные цены</h2>
+          <small>
+            Отдельная история за 730 дней. Суммы в рублях вымышлены.
+          </small>
           {item}
           <h1>{money(now[id])}</h1>
           <b>
@@ -860,6 +872,10 @@ function Demo() {
           </article>
           <article>
             <h2>Условия · {plans[plan]}</h2>
+            <p>
+              В демо Free доступны три места Steam. В основном тарифе по README
+              — одно.
+            </p>
             {catalog.features.map((row) => (
               <div className="row" key={row[0]}>
                 {row[0]}

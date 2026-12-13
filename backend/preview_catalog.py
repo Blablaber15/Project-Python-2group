@@ -17,4 +17,7 @@ def catalog():
             offers.append(cells)
     if len(plans) != 3 or not features or not offers:
         raise ValueError("Проверьте формат таблиц README")
-    return dict(features=features, plans=plans, offers=offers)
+    tracking = next(row for row in features if row[0] == "Отслеживаемые предметы")
+    tracking[1] = "3"  # Только сценарий Free в демо
+    return dict(features=features, plans=plans, offers=offers,
+                watchLimits=list(map(int, tracking[1:])))
